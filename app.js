@@ -124,8 +124,8 @@ let selectedFood=null,searchTimer=null,requestController=null,catalogReady=false
 async function loadNutritionCatalog(){try{const r=await fetch("./food-catalog.json",{cache:"no-cache"});if(!r.ok)throw new Error("catalog unavailable");const data=await r.json();if(Array.isArray(data.foods)){const known=new Set(localFoods.map(f=>f.id));localFoods=localFoods.concat(data.foods.filter(f=>f.id&&!known.has(f.id)));catalogReady=true;console.info("NutriNext catalog:",localFoods.length,"foods")}}catch(e){console.warn("NutriNext: catalog not yet available",e)}}
 loadNutritionCatalog();
 function resetFoodSearch(){selectedFood=null;$("food-search").value="";$("food-results").replaceChildren();$("food-selected").hidden=true;const p=document.createElement("p");p.className="hint";p.textContent="Scrivi il nome dell'alimento. Puoi scegliere un alimento dal database o cercare prodotti confezionati."; $("food-results").append(p);$("meal-form").elements.meal.value=""}
-function normalize(v){return String(v||"").toLocaleLowerCase("it").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
-function foodMatches(q){const n=normalize(q);return localFoods.filter(f=>normalize(f.name+" "+f.aliases.join(" ")).includes(n)||f.aliases.some(a=>normalize(a).includes(n)))}
+function normalize(v){return String(v||"").toLocaleLowerCase("it").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/yogh?urt/g,"yogurt").replace(/greco/g,"greek").replace(/magro|scremato|light/g,"lowfat").replace(/intero|whole/g,"whole").replace(/soia/g,"soya").trim()}
+function foodMatches(q){const tokens=normalize(q).split(/[^a-z0-9]+/).filter(Boolean);if(!tokens.length)return[];return localFoods.filter(f=>{const hay=normalize(f.name+" "+(f.aliases||[]).join(" "));return tokens.every(t=>hay.includes(t))})}
 function showResults(items,append){
  const box=$("food-results");if(!append)box.replaceChildren();
  if(!items.length&&!append){const p=document.createElement("p");p.className="hint";p.textContent="Nessun alimento trovato. Prova un nome più semplice o cerca un prodotto confezionato.";box.append(p);return}
