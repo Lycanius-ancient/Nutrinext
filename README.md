@@ -6,6 +6,9 @@ PWA per il diario alimentare personale, progettata per Safari su iPhone e utiliz
 - Diario alimentare per data, con colazione, spuntini, pranzo, cena e altri pasti.
 - Ricerca alimenti nel catalogo locale internazionale e ricerca prodotti confezionati su Open Food Facts quando online.
 - Calcolo proporzionale di calorie, proteine, carboidrati e grassi in base ai grammi.
+- Monitoraggio opzionale di fibre, zuccheri totali, grassi saturi, sale, calcio, ferro, potassio, sodio, vitamine C/D/B12 e magnesio quando la fonte fornisce i dati.
+- Creazione di ricette personalizzate da ingredienti locali e Open Food Facts, con peso finale dopo cottura.
+- Modifica rapida delle quantità degli alimenti già registrati.
 - Navigazione giorno per giorno e riepilogo della settimana.
 - Storico e statistiche su 7 giorni, 30 giorni e 12 mesi.
 - Profilo personale e stima di metabolismo basale e fabbisogno energetico con Mifflin-St Jeor.
@@ -48,4 +51,4 @@ NutriNext è una Progressive Web App (PWA), non richiede un'app Android separata
 - **Samsung Internet:** aprire il menu e usare `Aggiungi pagina a` / `Schermata Home`, se disponibile.
 - **iPhone:** aprire in Safari, toccare Condividi e scegliere `Aggiungi alla schermata Home`.
 
-Dopo la prima apertura online, il service worker mette in cache i file essenziali per l'avvio offline. Le ricerche Open Food Facts richiedono invece una connessione. I dati personali restano nel browser del singolo dispositivo: **i dati non si sincronizzano automaticamente tra iPhone e Android**. Per trasferirli usare Esporta backup su un dispositivo e Importa backup sull'altro.
+Dopo la prima apertura online, il service worker mette in cache i file essenziali per l'avvio offline. Le ricerche Open Food Facts richiedono invece una connessione. I dati personali restano nel browser del singolo dispositivo: **non esiste sincronizzazione tra dispositivi**. Ogni installazione è un profilo indipendente. Per trasferirli usare Esporta backup su un dispositivo e Importa backup sull'altro.
