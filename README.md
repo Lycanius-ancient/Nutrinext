@@ -33,7 +33,8 @@ Settings → Pages → Deploy from a branch → main → /(root).
 ## Fonti e limiti nutrizionali (audit 2027-01)
 - I riferimenti per la popolazione italiana sono i LARN V revisione SINU; i DRV EFSA sono utilizzati come riferimento europeo. I valori di riferimento per popolazioni sane non sono prescrizioni individuali.
 - La formula Mifflin-St Jeor è una stima predittiva del metabolismo a riposo, non una misurazione. Il coefficiente di attività è una selezione dell'utente e introduce ulteriore incertezza.
-- Il catalogo locale contiene 2.633 voci attribuite a CoFID-UK e non va descritto come catalogo CREA. Al momento le voci locali contengono energia e macronutrienti principali, ma non fibre, zuccheri, grassi saturi o sale.
+- Il catalogo locale contiene CoFID-UK, 4 voci da etichette commerciali e 3.006 alimenti Ciqual 2025 ANSES importati da una conversione pubblica del dataset ufficiale. Le voci Ciqual conservano il nome francese e i valori per 100 g; i campi non numerici restano null.
+- La conversione usata dichiara come sorgente il file XLSX ANSES Ciqual 2025. Non è stato possibile confrontare automaticamente ogni cella con il pacchetto ufficiale originale; consultare NUTRITION_EVIDENCE.md per i dettagli e i limiti.
 - I nutrienti aggiuntivi sono acquisiti solo quando disponibili nella scheda Open Food Facts. I campi mancanti restano null e non vengono interpretati come zero.
 - Gli zuccheri totali non sono equivalenti agli zuccheri liberi; il diario non stima gli zuccheri liberi.
 - I riferimenti OMS per adulti comprendono almeno 25 g/die di fibre, meno di 5 g/die di sale e meno del 10% dell'energia da grassi saturi. Sono riferimenti di salute pubblica, non soglie diagnostiche o prescrizioni individuali.
