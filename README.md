@@ -35,3 +35,7 @@ Settings → Pages → Deploy from a branch → main → /(root).
 - Gli zuccheri totali non sono equivalenti agli zuccheri liberi; il diario non stima gli zuccheri liberi.
 - I riferimenti OMS per adulti comprendono almeno 25 g/die di fibre, meno di 5 g/die di sale e meno del 10% dell'energia da grassi saturi. Sono riferimenti di salute pubblica, non soglie diagnostiche o prescrizioni individuali.
 - I dati nutrizionali degli alimenti variano per varietà, marca, lavorazione e cottura. I valori per 100 g devono essere interpretati insieme allo stato dell'alimento.
+
+
+## Registro delle evidenze
+Consultare [NUTRITION_EVIDENCE.md](./NUTRITION_EVIDENCE.md) per fonti, gerarchia delle evidenze, limiti dei calcoli e audit del catalogo alimentare.
