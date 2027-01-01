@@ -1,15 +1,17 @@
-import json, re, os, math, unicodedata, urllib.request
+import json, re, unicodedata, urllib.request, urllib.parse
 from openpyxl import load_workbook
 from pathlib import Path
 
 OUT=Path("food-catalog.json")
 SOURCES=[
  ("CoFID-UK","https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx","cofid.xlsx"),
- ("Ciqual-France","https://ciqual.anses.fr/cms/sites/default/files/inline-files/Table%20Ciqual%202025_FR_2025_11_03.xlsx","ciqual.xlsx")
 ]
+DATAVERSE="https://entrepot.recherche.data.gouv.fr"
+def request(url):
+ req=urllib.request.Request(url,headers={"User-Agent":"NutriNext public nutrition catalog importer"})
+ return urllib.request.urlopen(req,timeout=180)
 def download(url,path):
- req=urllib.request.Request(url,headers={"User-Agent":"NutriNext food catalog importer"})
- with urllib.request.urlopen(req,timeout=120) as r, open(path,"wb") as f:
+ with request(url) as r, open(path,"wb") as f:
   while True:
    b=r.read(1024*1024)
    if not b: break
@@ -34,7 +36,7 @@ def parse_book(path,source):
  for ws in wb.worksheets:
   rows=ws.iter_rows(values_only=True)
   preview=[]
-  for _ in range(12):
+  for _ in range(20):
    try: preview.append(next(rows))
    except StopIteration: break
   best=None
@@ -46,33 +48,53 @@ def parse_book(path,source):
    carbs=find_col(headers,[r"carbohydrate.*g",r"glucides.*g",r"available carbohydrate"])
    fat=find_col(headers,[r"total lipid.*g",r"fat.*g",r"lipides.*g"])
    if name is not None and kcal is not None and protein is not None and carbs is not None and fat is not None:
-    best=(ri,headers,name,kcal,protein,carbs,fat); break
+    best=(ri,name,kcal,protein,carbs,fat); break
   if not best: continue
-  ri,headers,ni,ki,pi,ci,fi=best
-  # Rows already consumed through header; resume remaining rows.
-  for row in rows:
-   if not row or ni>=len(row): continue
+  ri,ni,ki,pi,ci,fi=best
+  data_rows=preview[ri+1:]
+  def add(row):
+   if not row or ni>=len(row): return
    name=str(row[ni] or "").strip()
-   if not name or len(name)<2: continue
+   if not name or len(name)<2: return
    vals=[num(row[j]) if j<len(row) else None for j in (ki,pi,ci,fi)]
-   if any(v is None for v in vals): continue
+   if any(v is None for v in vals): return
    kcal,protein,carbs,fat=vals
-   if not (0<=kcal<=950 and 0<=protein<=100 and 0<=carbs<=100 and 0<=fat<=100): continue
+   if not (0<=kcal<=950 and 0<=protein<=100 and 0<=carbs<=100 and 0<=fat<=100): return
    output.append({"id":source+"-"+str(len(output)+1),"name":name,"aliases":[],"kcal":round(kcal,2),"protein":round(protein,2),"carbs":round(carbs,2),"fats":round(fat,2),"source":source})
+  for row in data_rows: add(row)
+  for row in rows: add(row)
   if output: break
  wb.close()
  return output
+
+def ciqual_download():
+ url=DATAVERSE+"/api/datasets/:persistentId/versions/:latest?persistentId="+urllib.parse.quote("doi:10.57745/RDMHWY",safe="")
+ with request(url) as r: meta=json.load(r)
+ files=meta.get("data",{}).get("latestVersion",{}).get("files",[])
+ for entry in files:
+  datafile=entry.get("dataFile",{})
+  name=datafile.get("filename","")
+  if name.lower().endswith(".xlsx"):
+   fid=datafile.get("id")
+   if fid:
+    download(DATAVERSE+"/api/access/datafile/"+str(fid),"ciqual.xlsx")
+    return "ciqual.xlsx"
+ raise RuntimeError("Ciqual XLSX not found in official Dataverse metadata")
 
 all_foods=[]
 for source,url,path in SOURCES:
  try:
   download(url,path)
   foods=parse_book(path,source)
-  print(source, "parsed",len(foods))
+  print(source,"parsed",len(foods))
   all_foods.extend(foods)
- except Exception as e:
-  print("WARNING",source,str(e))
-# De-duplicate only exact same name+nutrient profile; preserve meaningful variants.
+ except Exception as e: print("WARNING",source,str(e))
+try:
+ path=ciqual_download()
+ foods=parse_book(path,"Ciqual-France")
+ print("Ciqual-France parsed",len(foods))
+ all_foods.extend(foods)
+except Exception as e: print("WARNING Ciqual-France",str(e))
 seen=set(); clean=[]
 for f in all_foods:
  key=(norm(f["name"]),f["kcal"],f["protein"],f["carbs"],f["fats"])
