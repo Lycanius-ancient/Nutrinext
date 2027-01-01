@@ -6,7 +6,7 @@ on:
       - ".github/workflows/build-food-catalog.yml"
       - "scripts/build_food_catalog.py"
   schedule:
-    - cron: "23 4 * * 1"
+    - cron: "23 4 * * 1" # weekly refresh
 permissions:
   contents: write
 jobs:
