@@ -33,3 +33,7 @@ dialog{background:#fffafb;color:var(--text);border-color:var(--line);box-shadow:
 .detail-nutrients-grid b{display:block;font-size:18px;margin:6px 0}
 .detail-nutrients-grid small{font-size:9px}
 @media(max-width:680px){.detail-nutrients-grid{grid-template-columns:1fr 1fr}}
+
+.install-app-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;margin:12px 0 16px;background:#fff0f4;border:1px solid #efd6df;border-radius:16px}
+.install-app-card strong,.install-app-card small{display:block}.install-app-card small{font-size:11px;color:var(--muted);margin-top:3px}
+.install-app-card button{white-space:nowrap}
