@@ -107,3 +107,10 @@ Queste fonti non sono ancora state importate integralmente nel catalogo dell'app
 - Se il peso finale non viene inserito, il sistema usa la somma dei pesi degli ingredienti. Questo non corregge la perdita o l'assorbimento d'acqua durante la cottura.
 - La modifica rapida di una voce del diario consente di correggere la quantità in grammi e scala proporzionalmente i nutrienti già registrati. Per le voci storiche non ricostruisce l'alimento originale se la banca dati è cambiata.
 - Queste funzioni non sostituiscono il controllo della resa reale della ricetta e della parte edibile.
+
+
+## Micronutrienti da Open Food Facts - release v19
+- Il diario può acquisire calcio, ferro, potassio, sodio, vitamina C, vitamina D, vitamina B12 e magnesio dai record Open Food Facts quando i campi sono presenti.
+- Unità: mg per calcio, ferro, potassio, sodio, vitamina C e magnesio; µg per vitamina D e B12.
+- I valori mancanti restano null e la copertura viene mostrata come numero di alimenti con dato su alimenti registrati.
+- Questa è una funzione di tracciamento dei dati disponibili, non un confronto con PRI/AI individuali. Il catalogo CoFID locale attuale non è ancora stato arricchito con l'intero profilo dei micronutrienti.
