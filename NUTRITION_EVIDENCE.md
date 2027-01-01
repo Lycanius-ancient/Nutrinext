@@ -91,3 +91,12 @@ NutriNext è un diario e uno strumento educativo di monitoraggio. Non è un disp
 - **CREA**: la banca dati italiana pubblicata su AlimentiNUTrizione descrive circa 900 alimenti e oltre 120 componenti, non tutti presenti per ogni alimento. La pagina espone consultazione web e richiama il rispetto della proprietà intellettuale e l'attribuzione della fonte.
 
 Queste fonti non sono ancora state importate integralmente nel catalogo dell'app. Prima dell'importazione vanno mantenuti identificativi originali, unità, note metodologiche e condizioni di riutilizzo; non si devono riempire i valori mancanti con zero o medie inventate.
+
+
+## Alimenti regionali rumeni e piatti composti (release 2027-01-01)
+- Inserite tre voci di cozonac con valori per 100 g trascritti da specifiche dichiarazioni nutrizionali commerciali: Panero, Mămuca e La Casa Pane. Non sono un valore universale del cozonac fatto in casa: ricetta, ripieno e marca cambiano la composizione.
+- La voce di polenta CoFID è ricercabile anche con il termine rumeno "mămăligă", ma viene mostrata come voce affine CoFID, non come analisi specifica di una ricetta tradizionale rumena.
+- Le voci CoFID "Doner kebabs, meat only" e "Doner kebab in pitta bread with salad" sono ricercabili anche tramite alias italiani.
+- Per kebab in piadina, kebab con solo carne, sarmale, mici, ciorbe e altri piatti preparati dall'utente, il builder di ricette somma i nutrienti degli ingredienti effettivamente selezionati e delle quantità dichiarate.
+- Le ricette personali sono salvate nel browser locale. I nutrienti opzionali (fibre, zuccheri, grassi saturi, sale) sono mostrati come sconosciuti se anche un ingrediente non ha il relativo dato; non vengono inventati.
+- Il builder non può correggere automaticamente rese di cottura, evaporazione o perdita di grasso. Per risultati più accurati, inserire il peso finale cotto della ricetta e usare ingredienti pesati nello stato coerente con il dato di composizione.
