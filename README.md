@@ -39,3 +39,13 @@ Settings → Pages → Deploy from a branch → main → /(root).
 
 ## Registro delle evidenze
 Consultare [NUTRITION_EVIDENCE.md](./NUTRITION_EVIDENCE.md) per fonti, gerarchia delle evidenze, limiti dei calcoli e audit del catalogo alimentare.
+
+
+## Installazione su Android e iPhone
+
+NutriNext è una Progressive Web App (PWA), non richiede un'app Android separata.
+- **Android con Chrome:** aprire `https://lycanius-ancient.github.io/Nutrinext/`, attendere il caricamento, aprire il menu `⋮` e scegliere `Installa app` oppure `Aggiungi a schermata Home`. La dicitura dipende dalla versione del browser e dal dispositivo.
+- **Samsung Internet:** aprire il menu e usare `Aggiungi pagina a` / `Schermata Home`, se disponibile.
+- **iPhone:** aprire in Safari, toccare Condividi e scegliere `Aggiungi alla schermata Home`.
+
+Dopo la prima apertura online, il service worker mette in cache i file essenziali per l'avvio offline. Le ricerche Open Food Facts richiedono invece una connessione. I dati personali restano nel browser del singolo dispositivo: **i dati non si sincronizzano automaticamente tra iPhone e Android**. Per trasferirli usare Esporta backup su un dispositivo e Importa backup sull'altro.
