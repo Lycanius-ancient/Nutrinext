@@ -120,3 +120,13 @@ Queste fonti non sono ancora state importate integralmente nel catalogo dell'app
 - Le voci storiche incorporate direttamente in `app.js` che in precedenza erano etichettate "RIF" o "CREA" senza un collegamento verificabile ora sono esplicitamente marcate come riferimenti generici con fonte puntuale non verificata.
 - Non sono considerate dati CREA e non devono essere usate come riferimento scientifico primario.
 - Il catalogo `food-catalog.json` contiene 2.633 record CoFID-UK e quattro record aggiuntivi documentati; non contiene ancora l'importazione completa di Ciqual o CREA.
+
+
+## Importazione Ciqual 2025
+
+- Fonte dichiarata: Anses, *Table de composition nutritionnelle des aliments Ciqual 2025*, DOI https://doi.org/10.57745/RDMHWY, licence ouverte Etalab 2.0.
+- Acquisizione: copia JSON pubblica nel repository `ar11tehau/food`, `data/ciqual.json`, verificata insieme allo script `tools/ciqual-json.js` che dichiara come input il file XLSX ANSES 2025 e mappa le colonne originali. Non è stato scaricato direttamente il pacchetto ufficiale dall'utente.
+- Importati 3.006 record su 3.484: sono stati esclusi 478 record che non avevano tutti e quattro i valori base numerici (energia, proteine, carboidrati e lipidi), per evitare calcoli non validi nell'app.
+- Campi mappati: kcal, proteine, carboidrati, lipidi, fibre, zuccheri, grassi saturi, sale, calcio, ferro, potassio, sodio, vitamina C, vitamina D, vitamina B12 e magnesio. Tutti i valori sono per 100 g.
+- Tracce (`tr`), valori inferiori a una soglia (`<...`) e valori mancanti sono stati convertiti in `null`, mai in zero. Il catalogo conserva nome francese e categoria originale; non sono state inventate traduzioni italiane.
+- Limite di provenienza: i dati derivano da una conversione pubblica di terzi del file ANSES. La corrispondenza con l'originale è supportata dallo script di conversione e dalla struttura, ma non è stata eseguita una verifica cella-per-cella contro il file XLSX ufficiale.
