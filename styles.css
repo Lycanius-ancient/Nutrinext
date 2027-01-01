@@ -46,3 +46,4 @@ dialog{background:#fffafb;color:var(--text);border-color:var(--line);box-shadow:
 .meal-entry{grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px}
 .meal-entry>button{border:0;background:#f8eaf0;color:#a95878;border-radius:9px;padding:6px 8px;font-size:10px}
 #recipe-final-weight{font-variant-numeric:tabular-nums}
+.micronutrient-details{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.micronutrient-details summary{cursor:pointer;color:#a95878;font-weight:650;font-size:13px;padding:8px 0}.micro-grid{margin-top:10px}
