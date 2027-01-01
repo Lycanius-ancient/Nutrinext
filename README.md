@@ -25,3 +25,13 @@ I dati del diario, profilo, peso e idratazione sono salvati in localStorage sul 
 
 ## GitHub Pages
 Settings → Pages → Deploy from a branch → main → /(root).
+
+
+## Fonti e limiti nutrizionali (audit 2027-01)
+- I riferimenti per la popolazione italiana sono i LARN V revisione SINU; i DRV EFSA sono utilizzati come riferimento europeo. I valori di riferimento per popolazioni sane non sono prescrizioni individuali.
+- La formula Mifflin-St Jeor è una stima predittiva del metabolismo a riposo, non una misurazione. Il coefficiente di attività è una selezione dell'utente e introduce ulteriore incertezza.
+- Il catalogo locale contiene 2.633 voci attribuite a CoFID-UK e non va descritto come catalogo CREA. Al momento le voci locali contengono energia e macronutrienti principali, ma non fibre, zuccheri, grassi saturi o sale.
+- I nutrienti aggiuntivi sono acquisiti solo quando disponibili nella scheda Open Food Facts. I campi mancanti restano null e non vengono interpretati come zero.
+- Gli zuccheri totali non sono equivalenti agli zuccheri liberi; il diario non stima gli zuccheri liberi.
+- I riferimenti OMS per adulti comprendono almeno 25 g/die di fibre, meno di 5 g/die di sale e meno del 10% dell'energia da grassi saturi. Sono riferimenti di salute pubblica, non soglie diagnostiche o prescrizioni individuali.
+- I dati nutrizionali degli alimenti variano per varietà, marca, lavorazione e cottura. I valori per 100 g devono essere interpretati insieme allo stato dell'alimento.
