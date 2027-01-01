@@ -1,17 +1,27 @@
 # NutriNext
 
-PWA per il diario alimentare personale, progettata per Safari su iPhone.
+PWA per il diario alimentare personale, progettata per Safari su iPhone e utilizzabile offline dopo il primo caricamento.
 
-## v0.1
-- Inserimento manuale alimenti, porzioni e macronutrienti.
-- Totali giornalieri calorie e macro.
-- Obiettivo calorico configurabile.
-- Registrazione acqua.
-- Salvataggio locale nel browser.
-- Service worker per cache offline.
+## Funzioni attuali
+- Diario alimentare per data, con colazione, spuntini, pranzo, cena e altri pasti.
+- Ricerca alimenti nel catalogo locale internazionale e ricerca prodotti confezionati su Open Food Facts quando online.
+- Calcolo proporzionale di calorie, proteine, carboidrati e grassi in base ai grammi.
+- Navigazione giorno per giorno e riepilogo della settimana.
+- Storico e statistiche su 7 giorni, 30 giorni e 12 mesi.
+- Profilo personale e stima di metabolismo basale e fabbisogno energetico con Mifflin-St Jeor.
+- Obiettivo calorico stimato in base all'obiettivo dichiarato.
+- Monitoraggio peso corporeo e idratazione.
+- Esportazione e importazione backup JSON.
+- Dati personali conservati nel browser.
+
+## Fabbisogno energetico
+La stima utilizza Mifflin-St Jeor e un moltiplicatore di attività scelto dall'utente. È una stima orientativa per adulti, non una misurazione clinica né una prescrizione. Il target automatico non viene calcolato per profili con età inferiore a 18 anni.
+
+## Catalogo alimentare
+Il catalogo è generato da tabelle pubbliche di composizione degli alimenti. I valori possono differire in base a varietà, preparazione e marca. I prodotti confezionati possono essere cercati online tramite Open Food Facts.
+
+## Backup e privacy
+I dati del diario, profilo, peso e idratazione sono salvati in localStorage sul dispositivo. Esportare periodicamente il backup JSON. Cancellare i dati del sito nel browser può eliminare il diario.
 
 ## GitHub Pages
-Aprire Settings → Pages, scegliere Deploy from a branch, branch main e cartella / (root), quindi salvare.
-
-## Limiti
-I dati sono locali al browser e non sincronizzati. Backup, esportazione/importazione, storico, database alimenti e moduli AI sono da implementare. L'app non formula prescrizioni nutrizionali.
+Settings → Pages → Deploy from a branch → main → /(root).
