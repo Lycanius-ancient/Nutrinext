@@ -100,3 +100,10 @@ Queste fonti non sono ancora state importate integralmente nel catalogo dell'app
 - Per kebab in piadina, kebab con solo carne, sarmale, mici, ciorbe e altri piatti preparati dall'utente, il builder di ricette somma i nutrienti degli ingredienti effettivamente selezionati e delle quantità dichiarate.
 - Le ricette personali sono salvate nel browser locale. I nutrienti opzionali (fibre, zuccheri, grassi saturi, sale) sono mostrati come sconosciuti se anche un ingrediente non ha il relativo dato; non vengono inventati.
 - Il builder non può correggere automaticamente rese di cottura, evaporazione o perdita di grasso. Per risultati più accurati, inserire il peso finale cotto della ricetta e usare ingredienti pesati nello stato coerente con il dato di composizione.
+
+
+## Gestione ricette e diario - release v18
+- Le ricette personali possono specificare il peso finale dopo cottura; i nutrienti per 100 g sono calcolati dividendo i nutrienti totali degli ingredienti per il peso finale dichiarato.
+- Se il peso finale non viene inserito, il sistema usa la somma dei pesi degli ingredienti. Questo non corregge la perdita o l'assorbimento d'acqua durante la cottura.
+- La modifica rapida di una voce del diario consente di correggere la quantità in grammi e scala proporzionalmente i nutrienti già registrati. Per le voci storiche non ricostruisce l'alimento originale se la banca dati è cambiata.
+- Queste funzioni non sostituiscono il controllo della resa reale della ricetta e della parte edibile.
