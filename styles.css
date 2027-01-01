@@ -42,3 +42,7 @@ dialog{background:#fffafb;color:var(--text);border-color:var(--line);box-shadow:
 .recipe-ingredient-row{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:#fff2f5;border:1px solid #f0dfe5;border-radius:11px;font-size:12px}
 .recipe-ingredient-row button{border:0;background:transparent;color:#a95878;font-size:20px}
 #recipe-dialog{max-height:88vh;overflow:auto}.recipe-ingredient-row span{min-width:0;overflow-wrap:anywhere}
+
+.meal-entry{grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px}
+.meal-entry>button{border:0;background:#f8eaf0;color:#a95878;border-radius:9px;padding:6px 8px;font-size:10px}
+#recipe-final-weight{font-variant-numeric:tabular-nums}
