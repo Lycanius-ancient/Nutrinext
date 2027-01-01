@@ -21,7 +21,7 @@ PWA per il diario alimentare personale, progettata per Safari su iPhone e utiliz
 La stima utilizza Mifflin-St Jeor e un moltiplicatore di attività scelto dall'utente. È una stima orientativa per adulti, non una misurazione clinica né una prescrizione. Il target automatico non viene calcolato per profili con età inferiore a 18 anni.
 
 ## Catalogo alimentare
-Il catalogo è generato da tabelle pubbliche di composizione degli alimenti. I valori possono differire in base a varietà, preparazione e marca. I prodotti confezionati possono essere cercati online tramite Open Food Facts.
+Il catalogo locale comprende CoFID 2021 e Ciqual 2025 ANSES. Le voci Ciqual mantengono i nomi originali francesi, i valori per 100 g e i campi mancanti come null. I valori possono differire in base a varietà, preparazione e marca. I prodotti confezionati possono essere cercati online tramite Open Food Facts.
 
 ## Backup e privacy
 I dati del diario, profilo, peso e idratazione sono salvati in localStorage sul dispositivo. Esportare periodicamente il backup JSON. Cancellare i dati del sito nel browser può eliminare il diario.
