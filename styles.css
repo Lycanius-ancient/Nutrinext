@@ -37,3 +37,8 @@ dialog{background:#fffafb;color:var(--text);border-color:var(--line);box-shadow:
 .install-app-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;margin:12px 0 16px;background:#fff0f4;border:1px solid #efd6df;border-radius:16px}
 .install-app-card strong,.install-app-card small{display:block}.install-app-card small{font-size:11px;color:var(--muted);margin-top:3px}
 .install-app-card button{white-space:nowrap}
+
+.recipe-launch{margin:0 0 12px}.recipe-add-ingredient{align-self:end;min-height:44px}.recipe-ingredients{display:grid;gap:6px;margin:12px 0}
+.recipe-ingredient-row{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:#fff2f5;border:1px solid #f0dfe5;border-radius:11px;font-size:12px}
+.recipe-ingredient-row button{border:0;background:transparent;color:#a95878;font-size:20px}
+#recipe-dialog{max-height:88vh;overflow:auto}.recipe-ingredient-row span{min-width:0;overflow-wrap:anywhere}
