@@ -83,3 +83,11 @@ I DRV EFSA descrivono valori di riferimento per popolazioni sane e non sono auto
 
 ## Avvertenza
 NutriNext è un diario e uno strumento educativo di monitoraggio. Non è un dispositivo medico, non diagnostica carenze o patologie e non sostituisce la valutazione di un medico o dietista. I target automatici non sono adatti a minori, gravidanza/allattamento o condizioni cliniche senza supervisione professionale.
+
+
+## Espansione del catalogo: fonti verificate
+- **CoFID 2021**: il file Excel ufficiale comprende fogli separati per prossimali, minerali/inorganici, vitamine e frazioni vitaminiche, oltre a profili di acidi grassi. La versione attuale dell'app contiene solo una selezione ridotta di campi macro e deve essere arricchita con importazione strutturata del workbook, mantenendo codici, unità, valori traccia e indicatori di dato non disponibile.
+- **Ciqual 2025 (ANSES)**: 3.484 alimenti e 74 componenti; i formati Excel e XML includono più componenti rispetto al catalogo app attuale. L'XML è preferibile per mantenere anche le informazioni sulle fonti dei singoli valori.
+- **CREA**: la banca dati italiana pubblicata su AlimentiNUTrizione descrive circa 900 alimenti e oltre 120 componenti, non tutti presenti per ogni alimento. La pagina espone consultazione web e richiama il rispetto della proprietà intellettuale e l'attribuzione della fonte.
+
+Queste fonti non sono ancora state importate integralmente nel catalogo dell'app. Prima dell'importazione vanno mantenuti identificativi originali, unità, note metodologiche e condizioni di riutilizzo; non si devono riempire i valori mancanti con zero o medie inventate.
