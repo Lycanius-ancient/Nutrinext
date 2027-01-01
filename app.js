@@ -44,10 +44,10 @@ $("weight-form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentT
 $("export-data").onclick=()=>{const blob=new Blob([JSON.stringify(s,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="nutrinext-backup-"+todayKey()+".json";a.click();URL.revokeObjectURL(url)};
 $("import-data").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.entries||data.meals))throw new Error();if(!confirm("Importare il backup e sostituire i dati attuali?"))return;s={...s,...data,entries:data.entries||data.meals};save();alert("Backup importato.")}catch{alert("File di backup non valido.")}e.target.value=""};
 let localFoods=[
-{id:"crea-007150",name:"Mela Golden, fresca, con buccia",aliases:["mela","mele","golden"],kcal:46,protein:.4,carbs:10.7,fats:.1,source:"CREA"},
-{id:"crea-007160",name:"Mela Granny Smith, fresca",aliases:["mela granny","granny smith"],kcal:42,protein:.5,carbs:9.4,fats:.1,source:"CREA"},
-{id:"crea-007120",name:"Mela fresca, con buccia",aliases:["mela con buccia"],kcal:44,protein:.2,carbs:10,fats:.1,source:"CREA"},
-{id:"crea-007110",name:"Mela fresca, senza buccia",aliases:["mela senza buccia"],kcal:57,protein:.3,carbs:13,fats:.1,source:"CREA"},
+{id:"crea-007150",name:"Mela Golden, fresca, con buccia",aliases:["mela","mele","golden"],kcal:46,protein:.4,carbs:10.7,fats:.1,source:"Fonte da verificare"},
+{id:"crea-007160",name:"Mela Granny Smith, fresca",aliases:["mela granny","granny smith"],kcal:42,protein:.5,carbs:9.4,fats:.1,source:"Fonte da verificare"},
+{id:"crea-007120",name:"Mela fresca, con buccia",aliases:["mela con buccia"],kcal:44,protein:.2,carbs:10,fats:.1,source:"Fonte da verificare"},
+{id:"crea-007110",name:"Mela fresca, senza buccia",aliases:["mela senza buccia"],kcal:57,protein:.3,carbs:13,fats:.1,source:"Fonte da verificare"},
 {id:"ref-1",name:"Banana",aliases:["banana"],kcal:89,protein:1.1,carbs:22.8,fats:0.3,source:"RIF"},
 {id:"ref-2",name:"Arancia",aliases:["arancia"],kcal:47,protein:0.9,carbs:11.8,fats:0.1,source:"RIF"},
 {id:"ref-3",name:"Pera",aliases:["pera"],kcal:57,protein:0.4,carbs:15.2,fats:0.1,source:"RIF"},
