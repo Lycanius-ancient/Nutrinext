@@ -26,3 +26,10 @@ dialog{background:#fffafb;color:var(--text);border-color:var(--line);box-shadow:
 .recent-food{background:#f8eaf0;color:#a95878;border-radius:18px;padding:8px 11px;font-size:11px}
 .week-strip{display:none!important}
 @media(max-width:680px){main{padding:17px 13px 28px}.welcome h1{font-size:32px}.section-head>.primary{max-width:none}.meals-card .section-head{align-items:center}.meals-card .section-head>.primary{max-width:145px}.card{border-radius:18px}}
+
+.detail-nutrients-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.detail-nutrients-grid>div{background:#fff2f5;border:1px solid #f1e0e6;border-radius:12px;padding:12px;min-width:0}
+.detail-nutrients-grid span,.detail-nutrients-grid small{display:block;color:var(--muted);font-size:10px}
+.detail-nutrients-grid b{display:block;font-size:18px;margin:6px 0}
+.detail-nutrients-grid small{font-size:9px}
+@media(max-width:680px){.detail-nutrients-grid{grid-template-columns:1fr 1fr}}
