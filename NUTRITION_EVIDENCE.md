@@ -114,3 +114,9 @@ Queste fonti non sono ancora state importate integralmente nel catalogo dell'app
 - Unità: mg per calcio, ferro, potassio, sodio, vitamina C e magnesio; µg per vitamina D e B12.
 - I valori mancanti restano null e la copertura viene mostrata come numero di alimenti con dato su alimenti registrati.
 - Questa è una funzione di tracciamento dei dati disponibili, non un confronto con PRI/AI individuali. Il catalogo CoFID locale attuale non è ancora stato arricchito con l'intero profilo dei micronutrienti.
+
+
+## Provenienza delle voci locali generiche
+- Le voci storiche incorporate direttamente in `app.js` che in precedenza erano etichettate "RIF" o "CREA" senza un collegamento verificabile ora sono esplicitamente marcate come riferimenti generici con fonte puntuale non verificata.
+- Non sono considerate dati CREA e non devono essere usate come riferimento scientifico primario.
+- Il catalogo `food-catalog.json` contiene 2.633 record CoFID-UK e quattro record aggiuntivi documentati; non contiene ancora l'importazione completa di Ciqual o CREA.
