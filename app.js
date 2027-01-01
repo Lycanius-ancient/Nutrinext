@@ -33,7 +33,7 @@ $("goal-form").onsubmit=e=>{e.preventDefault();s.goal=Number(new FormData(e.curr
 document.querySelectorAll("[data-water]").forEach(b=>b.onclick=()=>{s.water+=Number(b.dataset.water);save()});
 $("reset-water").onclick=()=>{s.water=0;save()};
 
-const localFoods=[
+let localFoods=[
 {id:"crea-007150",name:"Mela Golden, fresca, con buccia",aliases:["mela","mele","golden"],kcal:46,protein:.4,carbs:10.7,fats:.1,source:"CREA"},
 {id:"crea-007160",name:"Mela Granny Smith, fresca",aliases:["mela granny","granny smith"],kcal:42,protein:.5,carbs:9.4,fats:.1,source:"CREA"},
 {id:"crea-007120",name:"Mela fresca, con buccia",aliases:["mela con buccia"],kcal:44,protein:.2,carbs:10,fats:.1,source:"CREA"},
@@ -120,7 +120,9 @@ const localFoods=[
 {id:"ref-80",name:"Zucchero",aliases:["zucchero"],kcal:387,protein:0,carbs:100,fats:0,source:"RIF"},
 {id:"ref-81",name:"Cioccolato fondente 70%",aliases:["cioccolato","fondente"],kcal:598,protein:7.8,carbs:45.9,fats:42.6,source:"RIF"}
 ];
-let selectedFood=null,searchTimer=null,requestController=null;
+let selectedFood=null,searchTimer=null,requestController=null,catalogReady=false;
+async function loadNutritionCatalog(){try{const r=await fetch("./food-catalog.json",{cache:"no-cache"});if(!r.ok)throw new Error("catalog unavailable");const data=await r.json();if(Array.isArray(data.foods)){const known=new Set(localFoods.map(f=>f.id));localFoods=localFoods.concat(data.foods.filter(f=>f.id&&!known.has(f.id)));catalogReady=true;console.info("NutriNext catalog:",localFoods.length,"foods")}}catch(e){console.warn("NutriNext: catalog not yet available",e)}}
+loadNutritionCatalog();
 function resetFoodSearch(){selectedFood=null;$("food-search").value="";$("food-results").replaceChildren();$("food-selected").hidden=true;const p=document.createElement("p");p.className="hint";p.textContent="Scrivi il nome dell'alimento. Puoi scegliere un alimento dal database o cercare prodotti confezionati."; $("food-results").append(p);$("meal-form").elements.meal.value=""}
 function normalize(v){return String(v||"").toLocaleLowerCase("it").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
 function foodMatches(q){const n=normalize(q);return localFoods.filter(f=>normalize(f.name+" "+f.aliases.join(" ")).includes(n)||f.aliases.some(a=>normalize(a).includes(n)))}
@@ -129,7 +131,7 @@ function showResults(items,append){
  if(!items.length&&!append){const p=document.createElement("p");p.className="hint";p.textContent="Nessun alimento trovato. Prova un nome più semplice o cerca un prodotto confezionato.";box.append(p);return}
  items.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="food-result";const name=document.createElement("strong");name.textContent=f.name;const meta=document.createElement("small");meta.textContent=Math.round(f.kcal)+" kcal / 100 g · "+f.source;b.append(name,meta);b.onclick=()=>selectFood(f);box.append(b)})
 }
-function selectFood(f){selectedFood=f;$("selected-name").textContent=f.name;$("selected-source").textContent=f.source==="CREA"?"CREA · valori per 100 g":f.source==="RIF"?"Valori medi di riferimento · per 100 g":"Open Food Facts · per 100 g";$("food-selected").hidden=false;$("food-grams").value=100;updatePreview();$("food-results").replaceChildren();$("food-search").value=f.name}
+function selectFood(f){selectedFood=f;$("selected-name").textContent=f.name;$("selected-source").textContent=f.source==="CREA"?"CREA · valori per 100 g":f.source==="RIF"?"Valori medi di riferimento · per 100 g":f.source==="Ciqual-France"?"Ciqual France · per 100 g":f.source==="CoFID-UK"?"CoFID UK · per 100 g":"Open Food Facts · per 100 g";$("food-selected").hidden=false;$("food-grams").value=100;updatePreview();$("food-results").replaceChildren();$("food-search").value=f.name}
 function updatePreview(){if(!selectedFood)return;const factor=(Number($("food-grams").value)||0)/100;$("preview-kcal").textContent=Math.round(selectedFood.kcal*factor);$("preview-protein").textContent=fmt(selectedFood.protein*factor)+" g";$("preview-carbs").textContent=fmt(selectedFood.carbs*factor)+" g";$("preview-fats").textContent=fmt(selectedFood.fats*factor)+" g"}
 $("food-grams").addEventListener("input",updatePreview);
 $("food-search").addEventListener("input",()=>{
